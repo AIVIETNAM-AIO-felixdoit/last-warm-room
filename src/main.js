@@ -427,4 +427,13 @@ layout()
 homeChanged()
 requestAnimationFrame(tick)
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js')
+// The first visit loads before the worker exists, so hand it those files now.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  navigator.serviceWorker.register('./sw.js')
+  addEventListener('load', async () => {
+    await navigator.serviceWorker.ready
+    const files = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin))
+    const cache = await caches.open('last-warm-room')
+    await cache.addAll([...new Set([location.pathname, ...files])])
+  })
+}
