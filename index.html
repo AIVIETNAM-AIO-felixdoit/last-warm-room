@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Warm Room</title>
+<meta name="description" content="Draw your home, cut the power, and see which room to keep warm and what to do first.">
+<link rel="icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="3D model of the home in thermal camera colours"></canvas>
+  <div id="labels"></div>
+
+  <aside id="setup" aria-label="Your home">
+    <h1>Last Warm Room</h1>
+    <div class="row" id="samples"></div>
+    <button id="draw" class="line">Draw my own home</button>
+    <label>Built <select id="era"></select></label>
+    <label>Type
+      <select id="type"><option value="house">House</option><option value="flat">Flat, heated above and below</option></select>
+    </label>
+    <div class="field">People <span class="num"><button id="less" aria-label="One person fewer">−</button><output id="people"></output><button id="more" aria-label="One person more">+</button></span></div>
+    <label>Outside <output id="outsideOut"></output><input id="outside" type="range" min="-30" max="10" step="1"></label>
+    <form id="town"><input id="place" placeholder="Or your town’s forecast" aria-label="Town"><button>Use</button></form>
+    <p id="weather" class="small" role="status"></p>
+    <label>Too cold for us below <output id="limitOut"></output><input id="limit" type="range" min="4" max="18" step="1"></label>
+    <p class="small">WHO suggests 18 °C for everyday living.</p>
+  </aside>
+
+  <section id="answer" aria-live="polite"><p id="big"></p><p id="sub"></p></section>
+
+  <aside id="todo" aria-label="Plan">
+    <button id="breaker" role="switch" aria-checked="true"><span class="lever"></span><span id="breakerText">Cut the power</span></button>
+    <div id="plan" hidden>
+      <label class="stay">Keep warm <select id="room"></select></label>
+      <ol id="steps"></ol>
+      <p id="skip" class="small"></p>
+      <button id="all" class="solid">Do all of it</button>
+      <div class="row"><button id="print" class="line">Print for the fridge</button><button id="share" class="line">Copy link</button></div>
+      <p class="small">Never run a generator, charcoal or a camp stove indoors. The fumes can kill.</p>
+    </div>
+  </aside>
+
+  <section id="time" hidden>
+    <button id="play" aria-label="Play"></button>
+    <svg id="chart" role="img"></svg>
+  </section>
+
+  <div id="tools" hidden>
+    <button data-tool="room" aria-pressed="true">Room</button>
+    <button data-tool="window" aria-pressed="false">Window</button>
+    <button data-tool="door" aria-pressed="false">Door</button>
+    <button data-tool="erase" aria-pressed="false">Erase</button>
+    <button id="clear">Start empty</button>
+    <button id="done" class="solid">Done</button>
+    <p id="hint"></p>
+  </div>
+</div>
+<section id="card" aria-hidden="true"></section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
