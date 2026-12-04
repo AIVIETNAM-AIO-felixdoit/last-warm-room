@@ -30,7 +30,7 @@ I compared it with RMI's study [Hours of Safety in Cold Weather](https://rmi.org
 
 The weather and floor plans are different, so this only shows that the model is in the right range and tends to be cautious. Run `node scripts/compare.mjs` to print it yourself.
 
-It leaves out sunshine, wind and how well your own windows really close. Treat the hours as an estimate, and leave early if you have somewhere warm to go.
+For flats it assumes the neighbours above and below are as warm as you are. It leaves out sunshine, wind and how well your own windows really close. Treat the hours as an estimate, and leave early if you have somewhere warm to go.
 
 ## Run it
 
