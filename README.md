@@ -5,10 +5,11 @@
 Draw your home, cut the power, and find out which room to keep warm and what to do first.
 
 [![Live demo](https://img.shields.io/badge/live_demo-open-0b7a55)](https://aivietnam-aio-felixdoit.github.io/last-warm-room/)
+[![Video](https://img.shields.io/badge/video-watch-e5533d?logo=youtube&logoColor=white)](https://youtu.be/3rOmaO5EDDc)
 ![Three.js](https://img.shields.io/badge/three.js-14212b?logo=threedotjs)
 ![Made for Dev Winter of Creativity](https://img.shields.io/badge/hackathon-Dev_Winter_of_Creativity-1d3a8f)
 
-[![The power goes out, the house turns from orange to blue, and five steps keep one room warm](docs/demo.gif)](https://aivietnam-aio-felixdoit.github.io/last-warm-room/)
+[![The power goes out, the house turns from orange to blue, and five steps keep one room warm](docs/demo.gif)](https://youtu.be/3rOmaO5EDDc)
 
 ## Why
 
